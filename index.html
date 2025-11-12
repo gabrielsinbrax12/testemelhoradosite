@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lanternas LED de Alta Performance — Sinbrax</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ===== Sinbrax Supreme v2 - Full (conteúdo restaurado + efeitos otimizados) ===== */
+:root{
+  --gold-1: #b8860b;
+  --gold-2: #ffd54f;
+  --muted: #cfcfcf;
+  --bg-dark: #0b0b0b;
+  --glass-alpha: 0.06;
+}
+
+/* Reset e base */
+*{box-sizing:border-box}
+html,body{height:100%}
+body {
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  color:#eaeaea;
+  background: radial-gradient(circle at top left,#0b0b0b 0%,#141414 70%,#202020 100%);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+
+/* textura metálica sutil (via external image) */
+body::before{
+  content:"";
+  position:fixed;inset:0;
+  background-image: url("https://www.transparenttextures.com/patterns/brushed-metal.png");
+  opacity:0.08;pointer-events:none;z-index:-1;
+}
+
+/* Header */
+header{
+  position:fixed;top:0;left:0;width:100%;
+  padding:18px 40px;display:flex;align-items:center;justify-content:space-between;
+  background:rgba(0,0,0,0.75);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,215,0,0.08);
+  transition:all .35s ease;
+  z-index:1200;
+}
+header.scrolled{background:rgba(0,0,0,0.92);border-bottom-color:rgba(255,215,0,0.12)}
+.logo{
+  font-family:'Playfair Display',serif;font-size:1.9rem;letter-spacing:1.5px;
+  background:linear-gradient(90deg,var(--gold-1),var(--gold-2),var(--gold-1));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-size:300% 100%;animation:logoShine 6s linear infinite;
+}
+@keyframes logoShine{to{background-position:300% 0}}
+
+/* Nav */
+nav a{color:#dcdcdc;text-decoration:none;margin-left:26px;font-weight:600;position:relative}
+nav a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:linear-gradient(90deg,var(--gold-2),var(--gold-1));transition:width .28s}
+nav a:hover{color:var(--gold-2)}nav a:hover::after{width:100%}
+
+/* progress */
+#progressBar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--gold-1),var(--gold-2));width:0;z-index:1500;transition:width .12s linear}
+
+/* Loader (leve) */
+#loader{position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;z-index:2000}
+#loader h1{font-family:'Playfair Display',serif;font-size:2.6rem;background:linear-gradient(90deg,var(--gold-1),var(--gold-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-size:250% 100%;animation:logoShine 5s linear infinite;}
+
+/* Hero */
+.hero{min-height:72vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:96px 20px 80px;background:linear-gradient(135deg,#000 0%, #151515 60%, #2b2208 200%);position:relative;overflow:hidden}
+.hero h1{font-family:'Playfair Display',serif;font-size:2.8rem;margin:8px 0;background:linear-gradient(90deg,var(--gold-2),var(--gold-1));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{max-width:780px;color:#cfcfcf;margin:18px 0 28px;font-size:1.05rem}
+.cta-button{background:linear-gradient(90deg,var(--gold-1),var(--gold-2));border:none;color:#000;padding:12px 34px;border-radius:36px;font-weight:700;cursor:pointer;box-shadow:0 8px 30px rgba(204,156,37,0.12);transition:all .32s}
+.cta-button:hover{transform:translateY(-4px);box-shadow:0 14px 60px rgba(204,156,37,0.18)}
+
+/* section title refinement */
+.section-title{margin:48px 0 24px;text-align:center;font-family:'Playfair Display',serif;font-size:2rem;background:linear-gradient(90deg,var(--gold-2),var(--gold-1));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+/* section divider gold thin */
+.section-divider{width:84%;height:2px;margin:34px auto;background:linear-gradient(90deg,rgba(255,215,0,0)0%,rgba(255,215,0,1)50%,rgba(255,215,0,0)100%);background-size:220% 100%;animation:moveGrad 4s linear infinite}
+@keyframes moveGrad{to{background-position:200% 0}}
+
+/* Grid cards */
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;padding:20px 0}
+.card{
+  background:rgba(255,255,255,var(--glass-alpha));
+  border:1px solid rgba(255,215,0,0.08);
+  backdrop-filter:blur(8px);
+  padding:22px;border-radius:14px;transition:transform .45s,box-shadow .45s;position:relative;overflow:hidden;
+}
+.card::after{content:"";position:absolute;inset:-40% -40% auto -40%;height:120%;background:radial-gradient(circle at 10% 10%,rgba(255,236,179,0.06)0%,transparent 45%);opacity:0;transition:opacity .7s}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,0.45);border-color:rgba(255,215,0,0.18)}
+.card:hover::after{opacity:1}
+
+/* Form styles restored and nicer */
+form {max-width:680px;margin:30px auto;background:rgba(0,0,0,0.45);padding:26px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+label{display:block;color:#ddd;font-weight:600;margin-bottom:6px;font-size:.95rem}
+input,select,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.02);color:#eee;font-size:1rem;outline:none}
+input:focus,select:focus,textarea:focus{border-color:rgba(255,215,0,0.24);box-shadow:0 6px 20px rgba(204,156,37,0.06)}
+
+/* configurator specific layout (restored) */
+.trailer-types{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;max-width:1100px;margin:16px auto}
+.trailer-btn{background:rgba(255,255,255,0.02);border:2px solid rgba(255,255,255,0.04);padding:18px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;transition:all .3s}
+.trailer-btn .trailer-icon{font-size:1.9rem}
+.trailer-btn.active{border-color:rgba(255,215,0,0.28);background:linear-gradient(180deg,rgba(255,215,0,0.02),rgba(255,215,0,0.01))}
+
+/* product selector cards restored */
+.product-selector{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;max-width:1100px;margin:20px auto}
+.product-mini-card{background:rgba(255,255,255,0.02);padding:14px;border-radius:10px;border:2px solid rgba(255,255,255,0.03);text-align:center;transition:transform .25s}
+.product-mini-card:hover{transform:translateY(-6px)}
+.product-option input[type=checkbox]{display:none}
+.product-option input[type=checkbox]:checked + label .product-mini-card{border-color:rgba(255,215,0,0.22);background:linear-gradient(180deg,rgba(255,215,0,0.02),transparent)}
+
+/* visualization area */
+.visualization-area{display:grid;grid-template-columns:2fr 1fr;gap:28px;max-width:1200px;margin:18px auto;padding-bottom:20px}
+.trailer-preview{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.04);border-radius:12px;padding:36px;min-height:320px;display:flex;align-items:center;justify-content:center}
+.config-summary{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.03);border-radius:12px;padding:22px}
+
+/* responsive adjustments */
+@media (max-width:980px){
+  .visualization-area{grid-template-columns:1fr;padding:0 12px}
+  header{padding:12px 20px}
+  .hero h1{font-size:2rem}
+  .hero p{font-size:.98rem}
+}
+@media (max-width:640px){
+  nav a{margin-left:12px;font-size:.95rem}
+  .card-grid{gap:18px}
+  .section-divider{width:92%}
+}
+
+/* minimal animation optimizations (turn off heavy on mobile) */
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Loader -->
+<div id="loader"><h1>Sinbrax</h1></div>
+<div id="progressBar"></div>
+
+<header>
+  <div class="logo">Sinbrax</div>
+  <nav>
+    <a href="#beneficios">Benefícios</a>
+    <a href="#produtos">Produtos</a>
+    <a href="#video">Vídeo</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="container">
+    <h1>Lanternas LED de Alta Performance para Reboques e Carretinhas</h1>
+    <p>Modernize sua linha de produção com tecnologia LED de alta performance. Qualidade superior que seus clientes vão perceber.</p>
+    <button class="cta-button" onclick="document.getElementById('contato').scrollIntoView({behavior:'smooth'})">Solicitar Orçamento</button>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- BENEFÍCIOS (restaurado conteúdo completo) -->
+<section id="beneficios" class="container">
+  <h2 class="section-title">Por Que Escolher as Lanternas Sinbrax?</h2>
+
+  <div class="card-grid">
+    <div class="card">
+      <div style="font-size:1.6rem;margin-bottom:12px">💎</div>
+      <h3>Qualidade Premium</h3>
+      <p>Componentes de primeira linha que garantem durabilidade e performance superior em qualquer condição climática.</p>
+    </div>
+
+    <div class="card">
+      <div style="font-size:1.6rem;margin-bottom:12px">⚡</div>
+      <h3>Tecnologia LED Avançada</h3>
+      <p>Iluminação mais brilhante e eficiente, com consumo energético reduzido e vida útil até 10x maior.</p>
+    </div>
+
+    <div class="card">
+      <div style="font-size:1.6rem;margin-bottom:12px">🛡️</div>
+      <h3>Alta Resistência</h3>
+      <p>Proteção IP67/IP68, resistentes a impactos, vibração, água e poeira. Ideais para uso intenso.</p>
+    </div>
+
+    <div class="card">
+      <div style="font-size:1.6rem;margin-bottom:12px">✓</div>
+      <h3>Certificação Total</h3>
+      <p>Produtos certificados e em conformidade com normas aplicáveis do setor.</p>
+    </div>
+
+    <div class="card">
+      <div style="font-size:1.6rem;margin-bottom:12px">🚀</div>
+      <h3>Design Moderno</h3>
+      <p>Estética contemporânea que valoriza suas carretinhas e agrega valor à sua marca.</p>
+    </div>
+
+    <div class="card">
+      <div style="font-size:1.6rem;margin-bottom:12px">🤝</div>
+      <h3>Suporte Técnico</h3>
+      <p>Equipe especializada para auxiliar na escolha, instalação e pós-venda.</p>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CONFIGURATOR (restored full from your original) -->
+<section class="container configurator" id="configurator">
+  <h2 class="section-title">Monte Seu Projeto Personalizado</h2>
+  <p style="text-align:center;color:#cfcfcf;margin-bottom:30px">Escolha o tipo de carretinha e veja como nossas lanternas ficam aplicadas no seu projeto</p>
+
+  <!-- Step 1: Tipo de Carretinha -->
+  <div class="config-step">
+    <h3 class="section-title" style="font-size:1.2rem;margin-top:0">1. Escolha o Tipo de Carretinha</h3>
+    <div class="trailer-types" id="trailerTypes">
+      <button class="trailer-btn active" data-type="fazendinha"><span class="trailer-icon">🚜</span><span class="trailer-name">Fazendinha</span></button>
+      <button class="trailer-btn" data-type="animais"><span class="trailer-icon">🐴</span><span class="trailer-name">Transporte de Animais</span></button>
+      <button class="trailer-btn" data-type="jetski"><span class="trailer-icon">🚤</span><span class="trailer-name">Jet Ski / Náutica</span></button>
+      <button class="trailer-btn" data-type="carga"><span class="trailer-icon">📦</span><span class="trailer-name">Carga Geral</span></button>
+      <button class="trailer-btn" data-type="motos"><span class="trailer-icon">🏍️</span><span class="trailer-name">Transporte de Motos</span></button>
+      <button class="trailer-btn" data-type="basculante"><span class="trailer-icon">🔺</span><span class="trailer-name">Basculante</span></button>
+    </div>
+  </div>
+
+  <!-- Step 2: Seleção de Produtos -->
+  <div class="config-step" style="margin-top:28px">
+    <h3 class="section-title" style="font-size:1.2rem;margin-top:0">2. Selecione as Lanternas</h3>
+    <div class="product-selector">
+      <div class="product-option">
+        <input type="checkbox" id="traseira" checked>
+        <label for="traseira">
+          <div class="product-mini-card">
+            <div style="font-size:1.4rem">🔴</div>
+            <div class="product-mini-name">LR477D</div>
+            <div class="product-mini-desc">Lanterna Traseira LED</div>
+          </div>
+        </label>
+      </div>
+
+      <div class="product-option">
+        <input type="checkbox" id="lateral" checked>
+        <label for="lateral">
+          <div class="product-mini-card">
+            <div style="font-size:1.4rem">⚪</div>
+            <div class="product-mini-name">PSX21</div>
+            <div class="product-mini-desc">Lanterna Lateral</div>
+          </div>
+        </label>
+      </div>
+
+      <div class="product-option">
+        <input type="checkbox" id="seta">
+        <label for="seta">
+          <div class="product-mini-card">
+            <div style="font-size:1.4rem">🔶</div>
+            <div class="product-mini-name">LR396D</div>
+            <div class="product-mini-desc">Setas / Piscas</div>
+          </div>
+        </label>
+      </div>
+
+      <div class="product-option">
+        <input type="checkbox" id="placa">
+        <label for="placa">
+          <div class="product-mini-card">
+            <div style="font-size:1.4rem">💡</div>
+            <div class="product-mini-name">LR555D</div>
+            <div class="product-mini-desc">Ilum. de Placa</div>
+          </div>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 3: Visualização -->
+  <div class="config-step" style="margin-top:28px">
+    <h3 class="section-title" style="font-size:1.2rem;margin-top:0">3. Visualize Seu Projeto</h3>
+    <div class="visualization-area">
+      <div class="trailer-preview" id="trailerPreview">
+        <div class="preview-placeholder" style="text-align:center;color:#cfcfcf">
+          <p style="font-size:1.1rem">🚚 Visualização interativa da carretinha com lanternas aplicadas</p>
+          <p style="margin-top:8px;color:#aaa">A imagem se atualiza conforme você seleciona as opções</p>
+        </div>
+      </div>
+
+      <div class="config-summary" id="configSummary">
+        <h4 style="margin-top:0;font-size:1.2rem;color:var(--gold-2)">Resumo da Configuração</h4>
+        <div class="summary-item"><strong>Tipo:</strong> <span id="summaryType">Fazendinha</span></div>
+        <div class="summary-item"><strong>Produtos Selecionados:</strong>
+          <ul id="summaryProducts" style="margin:6px 0 0 0;padding-left:18px;color:#ddd">
+            <li>Lanterna Traseira LED</li>
+            <li>Lanterna Lateral</li>
+          </ul>
+        </div>
+        <div style="margin-top:18px;border-top:2px solid rgba(255,215,0,0.08);padding-top:14px">
+          <strong style="display:block;margin-bottom:8px">Interessado nesta configuração?</strong>
+          <a href="#contato" class="cta-button" style="display:block;text-align:center;width:100%">Solicitar Orçamento</a>
+          <button class="cta-button" style="background:transparent;color:var(--muted);border:2px solid rgba(255,255,255,0.06);margin-top:10px" onclick="window.print()">💾 Salvar (Imprimir / PDF)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- PRODUCTS (restored) -->
+<section id="produtos" class="container">
+  <h2 class="section-title">Conheça Toda Nossa Linha</h2>
+  <div class="card-grid">
+    <div class="card"><div style="font-size:2rem;margin-bottom:8px">🔴</div><h3>Lanternas Traseiras LED</h3><ul style="padding-left:18px;color:#dcdcdc"><li>Freio, lanterna e pisca integrados</li><li>Múltiplos tamanhos</li><li>Instalação plug & play</li><li>Garantia estendida</li></ul></div>
+
+    <div class="card"><div style="font-size:2rem;margin-bottom:8px">⚪</div><h3>Lanternas de Posição</h3><ul style="padding-left:18px;color:#dcdcdc"><li>Alta visibilidade lateral</li><li>Design compacto</li><li>Cores: branco, âmbar, vermelho</li><li>Fácil fixação</li></ul></div>
+
+    <div class="card"><div style="font-size:2rem;margin-bottom:8px">🔶</div><h3>Setas e Piscas</h3><ul style="padding-left:18px;color:#dcdcdc"><li>Ângulo de visão otimizado</li><li>Flash sincronizado</li><li>Baixo consumo</li><li>Resistência UV</li></ul></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- VIDEO (embed corrected) -->
+<section id="video" class="container">
+  <h2 class="section-title">Conheça a Sinbrax</h2>
+  <div class="video-container">
+    <!-- Use embed URL and start at 3s -->
+    <iframe width="100%" height="500" src="https://www.youtube.com/embed/gVAx1S7Ca0U?start=3" title="Apresentação Sinbrax" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- DIFFERENTIALS -->
+<section class="container">
+  <h2 class="section-title">Diferenciais Sinbrax</h2>
+  <div class="card-grid">
+    <div class="card"><h3>Fabricação Nacional</h3><p>Produção 100% brasileira com controle rigoroso de qualidade em todas as etapas.</p></div>
+    <div class="card"><h3>Estoque Disponível</h3><p>Pronta entrega para grandes volumes. Nunca deixe sua linha de produção parar.</p></div>
+    <div class="card"><h3>Melhor Custo-Benefício</h3><p>Preços competitivos sem comprometer a qualidade.</p></div>
+    <div class="card"><h3>Customização</h3><p>Desenvolvemos soluções personalizadas para atender às necessidades do seu projeto.</p></div>
+    <div class="card"><h3>Logística Eficiente</h3><p>Entrega rápida para todo o Brasil com rastreamento em tempo real.</p></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CTA -->
+<section class="container" style="text-align:center;padding-bottom:36px">
+  <h2 class="section-title">Pronto Para Modernizar Suas Carretinhas?</h2>
+  <p style="color:#d0cdbd;max-width:820px;margin:8px auto 18px">Solicite um orçamento sem compromisso e descubra como nossas lanternas LED podem agregar valor à sua produção.</p>
+  <a class="cta-button" href="#contato">Solicitar Orçamento Agora</a>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CONTACT FORM (restored full) -->
+<section id="contato" class="contact-form container">
+  <h2 class="section-title">Solicite Seu Orçamento</h2>
+  <form id="contactForm" style="margin-top:18px">
+    <div style="display:grid;gap:14px">
+      <div>
+        <label for="nome">Nome Completo *</label>
+        <input id="nome" name="nome" type="text" required />
+      </div>
+      <div>
+        <label for="empresa">Nome da Empresa *</label>
+        <input id="empresa" name="empresa" type="text" required />
+      </div>
+      <div>
+        <label for="email">E-mail *</label>
+        <input id="email" name="email" type="email" required />
+      </div>
+      <div>
+        <label for="telefone">Telefone/WhatsApp *</label>
+        <input id="telefone" name="telefone" type="tel" required />
+      </div>
+      <div>
+        <label for="volume">Volume Mensal Estimado</label>
+        <select id="volume" name="volume">
+          <option value="">Selecione uma opção</option>
+          <option value="50-100">50 a 100 unidades</option>
+          <option value="100-500">100 a 500 unidades</option>
+          <option value="500-1000">500 a 1.000 unidades</option>
+          <option value="1000+">Mais de 1.000 unidades</option>
+        </select>
+      </div>
+      <div>
+        <label for="mensagem">Mensagem / Detalhes do Projeto</label>
+        <textarea id="mensagem" name="mensagem"></textarea>
+      </div>
+
+      <div style="display:flex;gap:12px">
+        <button class="cta-button" type="submit">Enviar Solicitação</button>
+        <button type="button" style="background:transparent;border:1px solid rgba(255,255,255,0.06);color:#ddd;padding:12px 18px;border-radius:8px" onclick="document.getElementById('contactForm').reset()">Limpar</button>
+      </div>
+    </div>
+  </form>
+</section>
+
+<footer style="margin-top:40px">
+  <div class="container" style="padding:28px 20px;text-align:left;color:#d6d6d6">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px">
+      <div>
+        <h3 style="color:var(--gold-2);margin-bottom:8px">Sinbrax Indústria</h3>
+        <p>Fabricante de lanternas LED para implementos rodoviários e agrícolas.</p>
+      </div>
+      <div>
+        <h3 style="color:var(--gold-2);margin-bottom:8px">Contato</h3>
+        <p>📞 Telefone: (XX) XXXX-XXXX</p>
+        <p>📧 E-mail: contato@sinbraxindustria.com</p>
+        <p>📍 Endereço: Rua Exemplo, 123 — Cidade — Estado</p>
+      </div>
+      <div>
+        <h3 style="color:var(--gold-2);margin-bottom:8px">Links</h3>
+        <a href="#produtos" style="color:#d6d6d6;text-decoration:none;display:block;margin-bottom:6px">Produtos</a>
+        <a href="#contato" style="color:#d6d6d6;text-decoration:none;display:block;margin-bottom:6px">Orçamento</a>
+      </div>
+    </div>
+
+    <p style="margin-top:20px;border-top:1px solid rgba(255,255,255,0.03);padding-top:18px;font-size:.95rem;color:#cfcfcf">© 2025 Sinbrax Indústria. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script>
+/* ===== Interações: restauradas e otimizadas ===== */
+
+/* Loader fade-out */
+window.addEventListener('load', () => {
+  const loader = document.getElementById('loader');
+  setTimeout(()=> {
+    loader.style.opacity = '0';
+    loader.style.transition = 'opacity .9s ease';
+    setTimeout(()=> loader.remove(), 900);
+  }, 700);
+});
+
+/* Scroll progress */
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.body.scrollHeight - window.innerHeight;
+  const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  const pb = document.getElementById('progressBar');
+  if(pb) pb.style.width = progress + '%';
+});
+
+/* Header dynamic */
+window.addEventListener('scroll', () => {
+  const header = document.querySelector('header');
+  if(window.scrollY > 64) header.classList.add('scrolled'); else header.classList.remove('scrolled');
+});
+
+/* Fade-in sections */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) entry.target.classList.add('visible');
+  });
+},{threshold:0.18});
+document.querySelectorAll('section').forEach(s => observer.observe(s));
+
+/* Parallax hero text (light & optimized) */
+window.addEventListener('scroll', () => {
+  const hero = document.querySelector('.hero');
+  if(!hero) return;
+  const range = Math.min(window.scrollY, 300);
+  const h1 = hero.querySelector('h1');
+  const p = hero.querySelector('p');
+  if(h1) h1.style.transform = `translateY(${range * 0.15}px)`;
+  if(p) p.style.transform = `translateY(${range * 0.08}px)`;
+});
+
+/* CONFIGURATOR LOGIC: restored from original and integrated */
+const trailerTypes = {
+  fazendinha: 'Fazendinha',
+  animais: 'Transporte de Animais',
+  jetski: 'Jet Ski / Náutica',
+  carga: 'Carga Geral',
+  motos: 'Transporte de Motos',
+  basculante: 'Basculante'
+};
+const productsMap = {
+  traseira: 'Lanterna Traseira LED',
+  lateral: 'Lanterna Lateral',
+  seta: 'Setas Dianteiras',
+  placa: 'Iluminação de Placa'
+};
+
+let selectedTrailer = 'fazendinha';
+let selectedProducts = ['traseira','lateral'];
+
+/* trailer button events */
+document.querySelectorAll('.trailer-btn').forEach(btn=>{
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.trailer-btn').forEach(b=>b.classList.remove('active'));
+    this.classList.add('active');
+    selectedTrailer = this.dataset.type || this.getAttribute('data-type');
+    updateSummary();
+  });
+});
+
+/* product selection events */
+document.querySelectorAll('.product-option input[type="checkbox"]').forEach(chk=>{
+  chk.addEventListener('change', function(){
+    const id = this.id;
+    if(this.checked){
+      if(!selectedProducts.includes(id)) selectedProducts.push(id);
+    } else {
+      selectedProducts = selectedProducts.filter(p => p !== id);
+    }
+    updateSummary();
+  });
+});
+
+function updateSummary(){
+  const typeEl = document.getElementById('summaryType');
+  if(typeEl) typeEl.textContent = trailerTypes[selectedTrailer] || selectedTrailer;
+
+  const ul = document.getElementById('summaryProducts');
+  if(!ul) return;
+  ul.innerHTML = '';
+  if(selectedProducts.length === 0) {
+    const li = document.createElement('li'); li.textContent = 'Nenhum produto selecionado'; li.style.color = '#999'; ul.appendChild(li);
+    return;
+  }
+  selectedProducts.forEach(pid=>{
+    const li = document.createElement('li');
+    li.textContent = productsMap[pid] || pid;
+    ul.appendChild(li);
+  });
+}
+
+/* initialize summary on load */
+document.addEventListener('DOMContentLoaded', updateSummary);
+
+/* Contact form (demo) */
+const contactForm = document.getElementById('contactForm');
+if(contactForm){
+  contactForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    // placeholder - integrate with backend / email service
+    alert('Obrigado pelo contato! Recebemos sua solicitação e retornaremos em breve.');
+    this.reset();
+  });
+}
+
+/* Smooth anchor links */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click', function(e){
+    const href = this.getAttribute('href');
+    if(href === '#' || href === '') return;
+    const target = document.querySelector(href);
+    if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth',block:'start'}); }
+  });
+});
+</script>
+
+</body>
+</html>
